@@ -6,9 +6,12 @@ import java.util.Map;
 import com.nalsaiari.catful.entity.Cat;
 import com.nalsaiari.catful.entity.CatMatch;
 import com.nalsaiari.catful.entity.CatRequest;
+import com.nalsaiari.catful.entity.CatType;
 import com.nalsaiari.catful.entity.Location;
 import com.nalsaiari.catful.repository.CatRepository;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,44 +29,46 @@ public class CatService {
 
     }
 
-    public Map<Integer, Cat> foundCats() {
-        return catRepository.foundCats();
-    }
-
-    public Cat addFoundCat(CatRequest request) {
-        Cat catAi = parser.parse(request.description());
-        Location location = geocoder.find(request.lastLocation());
-        Cat cat = new Cat(null, request.name(), request.age(), catAi.color(), catAi.breed(), catAi.markings(), catAi.collar(), request.lastSeen(), location);
-
-        return catRepository.addFoundCat(cat);
-    }
-
-    public Cat removeFoundCat(Integer id) {
-        return catRepository.removeFoundCat(id);
-    }
-
-    public Map<Integer, Cat> lostCats() {
-        return catRepository.lostCats();
-    }
-
-    public Cat addLostCat(CatRequest request) {
-        Cat catAi = parser.parse(request.description());
-        Location location = geocoder.find(request.lastLocation());
-        Cat cat = new Cat(null, request.name(), request.age(), catAi.color(), catAi.breed(), catAi.markings(), catAi.collar(), request.lastSeen(), location);
-        return catRepository.addLostCat(cat);
-    }
-
-    public Cat removeLostCat(Integer id) {
-        return catRepository.removeLastCat(id);
-    }
-
-    private Cat getLostCat(int id) {
-        return catRepository.lostCats().get(id);
-        
+    private Cat getCat(Integer id) {
+        Cat cat = catRepository.findById(id).orElse(null);
+        if (cat == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"No cat associated with ID: " + id);
+        }
+        return cat;
     }
     
+    public List<Cat> lostCats() {
+        return catRepository.findByCatType(CatType.LOST);
+    }
+
+    public List<Cat> foundCats() {
+        return catRepository.findByCatType(CatType.FOUND);
+    }
+
+    public Cat addCat(CatRequest request) {
+        if (request.catType() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cat must contain a type: LOST OR FOUND");
+        }
+        Cat catAi = parser.parse(request.description());
+        Location location = geocoder.find(request.lastLocation());
+        Cat cat = new Cat(request.catType(), request.name(), request.age(), catAi.getColor(), catAi.getBreed(), catAi.getMarkings(), catAi.getCollar(), request.lastSeen(), location);
+
+        return catRepository.save(cat);
+    }
+
+    public Cat deleteCat(Integer id) {
+        Cat cat = getCat(id);
+        catRepository.deleteById(id);
+
+        return cat;
+    }
+
+    
     public List<CatMatch> getMatches(int id) {
-        Cat cat = getLostCat(id);
+        Cat cat = getCat(id);
+        if (cat.getCatType() != CatType.LOST) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cat type must be LOST");
+        }
         return catMatcher.findMatches(cat);
 
     }

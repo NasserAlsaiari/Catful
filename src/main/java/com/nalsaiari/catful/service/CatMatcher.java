@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.nalsaiari.catful.entity.Cat;
 import com.nalsaiari.catful.entity.CatMatch;
+import com.nalsaiari.catful.entity.CatType;
 import com.nalsaiari.catful.repository.CatRepository;
 import java.util.PriorityQueue;
 
@@ -25,7 +26,7 @@ public class CatMatcher {
     public List<CatMatch> findMatches(Cat lost) {
         PriorityQueue<CatMatch> scoresPq = new PriorityQueue<>();
 
-        for(Cat found : catRepo.foundCats().values()) {
+        for(Cat found : catRepo.findByCatType(CatType.FOUND)) {
             //call cat scorer on lost and cat, make new catmatch, add to scores
            CatMatch match = new CatMatch(found, catScorer.score(lost, found));
            scoresPq.add(match);

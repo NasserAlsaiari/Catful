@@ -1,13 +1,11 @@
 package com.nalsaiari.catful.controller;
 
 import com.nalsaiari.catful.entity.Cat;
-import com.nalsaiari.catful.service.AiService;
 import com.nalsaiari.catful.service.CatService;
 import com.nalsaiari.catful.entity.CatRequest;
 import com.nalsaiari.catful.entity.CatMatch;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,52 +18,38 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/catcentral")
 public class CatController {
-    CatService catService;
-    AiService aiService;
+    private final CatService catService;
 
-    public CatController(CatService catService, AiService aiService) {
+    public CatController(CatService catService) {
         this.catService = catService;
-        this.aiService = aiService;
 
     }
 
-    @GetMapping("/foundcats")
-    public Map<Integer, Cat> foundCats() {
+    @GetMapping("/cats/lostcats")
+    public List<Cat> lostCats() {
+        return catService.lostCats();
+    }
+
+    @GetMapping("/cats/foundcats")
+    public List<Cat> foundCats() {
         return catService.foundCats();
         
     }
 
-    @PostMapping("/foundcats")
-    public Cat addFoundCat(@RequestBody CatRequest request) {
-        return catService.addFoundCat(request);
+    @PostMapping("/cats")
+    public Cat addCat(@RequestBody CatRequest request) {
+        return catService.addCat(request);
     }
 
-    @DeleteMapping("/foundcats")
-    public Cat removeFoundCat(@RequestBody Integer id) {
-        return catService.removeFoundCat(id);
-
-    }
-
-    @GetMapping("/lostcats")
-    public Map<Integer, Cat> lostCats() {
-        return catService.lostCats();
-    }
-
-    @PostMapping("/lostcats")
-    public Cat addLostCat(@RequestBody CatRequest request) {
-        return catService.addLostCat(request);
+    @DeleteMapping("/cats/{id}")
+    public Cat deleteCat(@PathVariable Integer id) {
+        return catService.deleteCat(id);
 
     }
 
-    @DeleteMapping("/lostcats")
-    public Cat removeLostCat(@RequestBody Integer id) {
-        return catService.removeLostCat(id);
-
-    }
-
-    @GetMapping("/lostcats/{id}/matches")
+    
+    @GetMapping("/cats/{id}/matches")
     public List<CatMatch> getMatches(@PathVariable int id) {
-        //get the cat with id, return cat matcher
         return catService.getMatches(id);
 
         
