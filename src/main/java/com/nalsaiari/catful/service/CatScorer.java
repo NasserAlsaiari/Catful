@@ -10,19 +10,20 @@ import java.time.temporal.ChronoUnit;
 
 @Service
 public class CatScorer {
+
+    private final int categories = 7;
     
    
     public double score(Cat lost, Cat found) {
         double sum = 0;
-        int compared = 0;
 
         if (lost.getName() != null && found.getName() != null){
-                if (!lost.getName().equalsIgnoreCase(found.getName())) {
-                    compared++;
-                }else {
-                    sum++;
-                    compared++;
-                }
+            if (lost.getName().equalsIgnoreCase(found.getName())) {
+                sum++;
+
+            }
+        } else {
+            sum += 0.5;
         }
         
         
@@ -30,27 +31,26 @@ public class CatScorer {
             double diff = Math.abs(lost.getAge() - found.getAge());
             double ageScore = Math.max(0, 1 - diff/10);
             sum += ageScore;
-            compared++;
+        } else {
+            sum += 0.5;
         }
 
         if (lost.getColor() != null && found.getColor() != null) {
-            if(!lost.getColor().equals(found.getColor())) {
-                compared++;
-            } else {
+            if(lost.getColor().equals(found.getColor())) {
                 sum++;
-                compared++;
             }
             
+        } else {
+            sum += 0.5;
         }
         
         //enum
         if (lost.getBreed() != null && found.getBreed() != null) {
-            if (!lost.getBreed().equals(found.getBreed())){
-                compared++;
-            }else{
+            if (lost.getBreed().equals(found.getBreed())){
                 sum++;
-                compared++;
             }
+        } else {
+            sum += 0.5;
         }
        
         if (lost.getMarkings() != null && found.getMarkings() != null && lost.getMarkings().size() != 0 && found.getMarkings().size() != 0) {
@@ -59,14 +59,15 @@ public class CatScorer {
                 if (found.getMarkings().contains(marking)) {
                     markingShared++;
                 }
-            }
+            } 
 
             // 1 means full match
             double markingScore = markingShared / (found.getMarkings().size() >= lost.getMarkings().size() ? found.getMarkings().size() : lost.getMarkings().size());
             sum += markingScore;
-            compared++;
 
             
+        } else {
+            sum += 0.5;
         }
         
         if (lost.getLastSeen() != null && found.getLastSeen() != null) {
@@ -82,9 +83,10 @@ public class CatScorer {
 
             double dateScore = Math.max(0, 1 - diffDays/50);
             sum += dateScore;
-            compared++;
             
 
+        } else {
+            sum += 0.5;
         }
   
 
@@ -92,10 +94,11 @@ public class CatScorer {
             double diffMiles = Location.milesTo(lost.getLastLocation(), found.getLastLocation());
             double locationScore = Math.max(0, 1 - diffMiles / 15);
             sum += locationScore;
-            compared++;
+        } else {
+            sum += 0.5;
         }
 
-        double score = (compared == 0 ? 0 : sum / compared * 100);
+        double score = sum / categories * 100;
         double roundedScore = Math.round(score * 10) / 10.0;
 
         return roundedScore;
