@@ -8,9 +8,11 @@ import com.nalsaiari.catful.entity.CatMatch;
 import com.nalsaiari.catful.repository.CatRepository;
 import java.util.PriorityQueue;
 
+import org.springframework.stereotype.Service;
+@Service
 public class CatMatcher {
-    CatScorer catScorer;
-    CatRepository catRepo;
+    private final CatScorer catScorer;
+    private final CatRepository catRepo;
 
     public CatMatcher(CatScorer catScorer, CatRepository catRepo) {
         this.catScorer = catScorer;
@@ -19,6 +21,7 @@ public class CatMatcher {
 
 
     //given a lost cat, run cat scorer on every found cat, return a list of cat match objects in descending order
+   
     public List<CatMatch> findMatches(Cat lost) {
         PriorityQueue<CatMatch> scoresPq = new PriorityQueue<>();
 

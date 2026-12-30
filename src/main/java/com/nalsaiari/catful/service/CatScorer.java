@@ -1,6 +1,6 @@
 package com.nalsaiari.catful.service;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import com.nalsaiari.catful.entity.Cat;
 import com.nalsaiari.catful.entity.CatMarking;
@@ -8,7 +8,7 @@ import com.nalsaiari.catful.entity.Location;
 
 import java.time.temporal.ChronoUnit;
 
-@Component
+@Service
 public class CatScorer {
     
     /**
@@ -107,9 +107,10 @@ public class CatScorer {
             compared++;
         }
 
-        
+        double score = (compared == 0 ? 0 : sum / compared * 100);
+        double roundedScore = Math.round(score * 10) / 10.0;
 
-        return (compared == 0 ? 0 : sum / compared * 100);
+        return roundedScore;
 
 
 

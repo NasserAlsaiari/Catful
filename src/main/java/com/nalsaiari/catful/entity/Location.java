@@ -1,7 +1,9 @@
 package com.nalsaiari.catful.entity;
 
-@Entity
-public record Location(double longitude, double latitude) {
+import jakarta.persistence.Embeddable;
+
+@Embeddable //make columns for latitude and longitude in Cat table
+public record Location(double latitude, double longitude) {
 
     public static double milesTo(Location from, Location to) {
         double milesNorth = (to.latitude() - from.latitude()) * 69;

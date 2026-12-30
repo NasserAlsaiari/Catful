@@ -6,7 +6,6 @@ import com.nalsaiari.catful.service.CatService;
 import com.nalsaiari.catful.entity.CatRequest;
 import com.nalsaiari.catful.entity.CatMatch;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
