@@ -14,7 +14,13 @@ public class AiService {
     }
 
     public Cat chat(String prompt) {
-        return chatClient.prompt(prompt).system("Fill in the Cat object using the prompt from the user. If some fields are not available in the prompt then set it as null. ")
+        return chatClient.prompt(prompt).system("""
+        Extract the cat's details from the user's description.
+        For each field, pick the closest value from the list, even if the wording is different.
+        For example, "wearing little white socks" is WHITE_PAWS.
+        Include every marking that is mentioned.
+        If something isn't mentioned, set it to null. Do not guess.
+        """)
         .call()
         .entity(Cat.class);
     }

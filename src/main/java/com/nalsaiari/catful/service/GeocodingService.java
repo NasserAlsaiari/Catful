@@ -15,7 +15,7 @@ public class GeocodingService {
 
     private final RestClient client = RestClient.builder()
             .baseUrl("https://nominatim.openstreetmap.org")
-            .defaultHeader("User-Agent", "catful-student-project (your-email)")
+            .defaultHeader("User-Agent", "catful-student-project nasser1alsaiari@gmail.com")
             .build();
 
     public Location find(String place) {

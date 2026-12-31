@@ -1,12 +1,12 @@
 # Catful
 
-**Live demo:** https://catful.onrender.com/swagger-ui/index.html
-The demo runs on a free server, so it may take a minute or two to load the first time.
-
-It runs on a free server, so it may take a minute or two to wake up.
 REST API that matches lost cats to found cats, even when they're described differently.
 
-Built with Java, Spring Boot, PostgreSQL, Spring AI, and the Gemini API.
+**Live demo:** https://catful.onrender.com/swagger-ui/index.html
+
+The demo runs on a free server, so it may take a minute or two to load the first time.
+
+Built with Java, Spring Boot, PostgreSQL, Docker, Spring AI, and the Gemini API.
 
 ## How it works
 
@@ -24,7 +24,7 @@ When matches are requested:
 2. Each one is scored against the lost cat
 3. A priority queue sorts them and the top 10 are returned
 
-Gemini and Nominatim are only called when a cat is added. Matching doesn't call any APIs, so it's fast and the same two cats always get the same score.
+Gemini and Nominatim are only called when a cat is added or updated. Matching doesn't call any APIs, so it's fast and the same two cats always get the same score.
 
 ## Scoring
 
@@ -40,6 +40,12 @@ If either cat is missing an attribute, it scores 0.5. Skipping missing attribute
 
 If the cat was found more than 2 days before the lost cat was last seen, the final score is 0. The 2 days allow for people getting the date wrong.
 
+## Accuracy
+
+`AccuracyTest.java` adds 30 made-up pairs of lost and found cats and checks where the right match ranks. The correct cat came first in 28 of 30.
+
+To run it, start the app, then run `java AccuracyTest.java`.
+
 ## Endpoints
 
 | Method | Endpoint | Description |
@@ -48,6 +54,7 @@ If the cat was found more than 2 days before the lost cat was last seen, the fin
 | GET | `/catcentral/cats/lostcats` | Get all lost cats |
 | GET | `/catcentral/cats/foundcats` | Get all found cats |
 | GET | `/catcentral/cats/{id}/matches` | Get the top 10 matches for a lost cat |
+| PATCH | `/catcentral/cats/{id}` | Update a cat. Only the fields you send change |
 | DELETE | `/catcentral/cats/{id}` | Delete a cat |
 
 Example POST body:

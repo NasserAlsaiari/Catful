@@ -1,7 +1,6 @@
 package com.nalsaiari.catful.service;
 
 import java.util.List;
-import java.util.Map;
 
 import com.nalsaiari.catful.entity.Cat;
 import com.nalsaiari.catful.entity.CatMatch;
@@ -63,8 +62,42 @@ public class CatService {
         return cat;
     }
 
-    public Cat updateCat(int id) {
+
+    /**
+     * Updates only the fields that were sent. If Gemini or the geocoder
+     * can't read a new value, the old one is kept.
+     */
+    public Cat updateCat(int id, CatRequest request) {
         Cat cat = getCat(id);
+        
+        if (request.name() != null) {
+            cat.setName(request.name());
+        }
+
+        if(request.age() != null) {
+            cat.setAge(request.age());
+        }
+        
+        if(request.lastSeen() != null) {
+            cat.setLastSeen(request.lastSeen());
+        }
+        if (request.lastLocation() != null) {
+            Location location = geocoder.find(request.lastLocation());
+            if (location != null){
+                cat.setLastLocation(location);
+            }
+        }
+        if (request.description() != null) {
+            Cat catAi = parser.parse(request.description());
+            if (catAi.getColor() != null) {cat.setColor(catAi.getColor());}
+            if (catAi.getBreed() != null) {cat.setBreed(catAi.getBreed());}
+            if (catAi.getMarkings() != null && !catAi.getMarkings().isEmpty()) { cat.setMarkings(catAi.getMarkings());}
+            if (catAi.getCollar() != null) { cat.setCollar(catAi.getCollar());}
+
+        }
+
+        catRepository.save(cat);
+        return cat;
         
     }
 
@@ -77,8 +110,4 @@ public class CatService {
         return catMatcher.findMatches(cat);
 
     }
-
-
-
-
 }

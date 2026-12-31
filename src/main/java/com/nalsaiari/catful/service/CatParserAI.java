@@ -17,7 +17,7 @@ public class CatParserAI {
         try{
             return aiService.chat(catString);
         } catch (Exception e){
-            System.out.println("Gemini failed: " + e.getMessage());
+            System.out.println("Gemini failed: " + e.getMessage() + " Cause: " + e.getCause());
             return new Cat();
         }
         

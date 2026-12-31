@@ -20,19 +20,21 @@ public class CatMatcher {
         this.catRepo = catRepo;
     }
 
-
-    //given a lost cat, run cat scorer on every found cat, return a list of cat match objects in descending order
-   
+    /**
+     * Scores every found cat against the lost cat and returns the 10 best,
+     * highest score first.
+     */
     public List<CatMatch> findMatches(Cat lost) {
         PriorityQueue<CatMatch> scoresPq = new PriorityQueue<>();
 
         for(Cat found : catRepo.findByCatType(CatType.FOUND)) {
-            //call cat scorer on lost and cat, make new catmatch, add to scores
            CatMatch match = new CatMatch(found, catScorer.score(lost, found));
            scoresPq.add(match);
         }
+
         List<CatMatch> scores = new LinkedList<>();
-        for (int i = 0; i < 10 && scoresPq.size() != 0; i++) {
+
+        for (int i = 0; i < 10 && !scoresPq.isEmpty(); i++) {
             scores.add(scoresPq.poll());
         }
         

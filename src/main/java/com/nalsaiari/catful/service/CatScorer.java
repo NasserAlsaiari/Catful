@@ -13,7 +13,11 @@ public class CatScorer {
 
     private final int categories = 7;
     
-   
+   /**
+    * Scores how likely two reports are the same cat, from 0 to 100.
+    * Missing details count as half. Returns 0 if the cat was found
+    * more than 2 days before it was lost.
+    */
     public double score(Cat lost, Cat found) {
         double sum = 0;
 
@@ -44,7 +48,6 @@ public class CatScorer {
             sum += 0.5;
         }
         
-        //enum
         if (lost.getBreed() != null && found.getBreed() != null) {
             if (lost.getBreed().equals(found.getBreed())){
                 sum++;

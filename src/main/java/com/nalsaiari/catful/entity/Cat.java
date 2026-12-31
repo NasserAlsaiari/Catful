@@ -52,7 +52,7 @@ public class Cat{
         this.lastLocation = lastLocation;
     }
     
-
+    
 
     public void setName(String name) {
         this.name = name;
@@ -125,6 +125,7 @@ public class Cat{
     public Location getLastLocation() {
         return lastLocation;
     }
+
 
     
 
