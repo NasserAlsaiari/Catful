@@ -1,9 +1,8 @@
 # Catful
 
 **Live demo:** https://catful.onrender.com/swagger-ui/index.html
-The demo runs on a free server, so it may take a minute or two to load the first time.
-
 It runs on a free server, so it may take a minute or two to wake up.
+
 REST API that matches lost cats to found cats, even when they're described differently.
 
 Built with Java, Spring Boot, PostgreSQL, Spring AI, and the Gemini API.
