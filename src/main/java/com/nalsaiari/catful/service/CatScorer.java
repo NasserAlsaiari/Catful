@@ -53,7 +53,7 @@ public class CatScorer {
             sum += 0.5;
         }
        
-        if (lost.getMarkings() != null && found.getMarkings() != null && lost.getMarkings().size() != 0 && found.getMarkings().size() != 0) {
+        if (lost.getMarkings() != null && found.getMarkings() != null && lost.getMarkings().size() != 0 && !found.getMarkings().isEmpty()) {
             double markingShared = 0;
             for (CatMarking marking : lost.getMarkings()) {
                 if (found.getMarkings().contains(marking)) {
