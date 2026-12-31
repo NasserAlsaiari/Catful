@@ -11,10 +11,15 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+///
+/// complete updating method for cats
+/// resume test accuracy
+///  
+///
 @RestController
 @RequestMapping("/catcentral")
 public class CatController {
@@ -45,6 +50,11 @@ public class CatController {
     public Cat deleteCat(@PathVariable Integer id) {
         return catService.deleteCat(id);
 
+    }
+    
+    @PutMapping("/cats")
+    public Cat updateCat(@RequestBody Cat cat) {
+        return catService.updateCat(id);
     }
 
     

@@ -1,0 +1,180 @@
+[33mcommit 4bde345d2836ea7361a7f8f619733790d9e20000[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 20:18:55 2026 -0500
+
+    Add Docker Setup
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex 8d16a7d..33ab540 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -2,10 +2,14 @@[m [mspring.application.name=catful[m
+ spring.ai.google.genai.api-key=${GEMINI_API_KEY}[m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+[31m-spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+[31m-spring.datasource.username=postgres[m
+[32m+[m[32mspring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/catful}[m
+[32m+[m[32mspring.datasource.username=${DB_USERNAME:postgres}[m
+ spring.datasource.password=${DB_PASSWORD}[m
+[31m-spring.jpa.hibernate.ddl-auto=create[m
+[32m+[m[32mserver.port=${PORT:8080}[m
+[32m+[m
+[32m+[m[32mspring.jpa.hibernate.ddl-auto=update[m
+ spring.jpa.show-sql=true[m
+ [m
+ [m
+[41m+[m
+[41m+[m
+
+[33mcommit e45f6cc1592096cf5a23d79e466c8df6f306d111[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 19:17:52 2026 -0500
+
+    README Done
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex c06aeb1..8d16a7d 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -1,5 +1,5 @@[m
+ spring.application.name=catful[m
+[31m-spring.ai.google.genai.api-key=${GEMENI_API_KEY}[m
+[32m+[m[32mspring.ai.google.genai.api-key=${GEMINI_API_KEY}[m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+ spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+
+[33mcommit 759892a46505171bfb48b06e2834eb14c9e54d8c[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 18:48:40 2026 -0500
+
+    Fixed Gemeni outage case
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex e4d66ff..c06aeb1 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -1,5 +1,5 @@[m
+ spring.application.name=catful[m
+[31m-spring.ai.google.genai.api-key=${GEMENI_API_KEY}x[m
+[32m+[m[32mspring.ai.google.genai.api-key=${GEMENI_API_KEY}[m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+ spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+
+[33mcommit 2c273695640b47652d1e31f04a18e3ef63f49a02[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 18:48:00 2026 -0500
+
+    JUnit tests Done
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex c98d3f5..e4d66ff 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -1,5 +1,5 @@[m
+ spring.application.name=catful[m
+[31m-spring.ai.google.genai.api-key=AQ.Ab8RN6J2i8O4W3_8573PgMwNloh4CreRS_aikjMWr_-qiOZQsA [m
+[32m+[m[32mspring.ai.google.genai.api-key=${GEMENI_API_KEY}x[m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+ spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+
+[33mcommit 529ce0a648288cac6a9e86de2e290606570b56b1[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 18:25:14 2026 -0500
+
+    added 0.5 to sum for null values in matchscore
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex 711f68d..c98d3f5 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -1,5 +1,5 @@[m
+ spring.application.name=catful[m
+[31m-spring.ai.google.genai.api-key=AQ.Ab8RN6J2i8O4W3_8573PgMwNloh4CreRS_aikjMWr_-qiOZQsA[m
+[32m+[m[32mspring.ai.google.genai.api-key=AQ.Ab8RN6J2i8O4W3_8573PgMwNloh4CreRS_aikjMWr_-qiOZQsA[m[41m [m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+ spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+
+[33mcommit cbc0fbb361b0b965fb8e79cf44ec19b09db18c5e[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 17:54:25 2026 -0500
+
+    Cat Scorer Markings fixed, command line runner run() expanded and diversified
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex 269b5e8..711f68d 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -5,7 +5,7 @@[m [mspring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ spring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+ spring.datasource.username=postgres[m
+ spring.datasource.password=${DB_PASSWORD}[m
+[31m-spring.jpa.hibernate.ddl-auto=update[m
+[32m+[m[32mspring.jpa.hibernate.ddl-auto=create[m
+ spring.jpa.show-sql=true[m
+ [m
+ [m
+
+[33mcommit 62d1bee59128180fc518bbd09de11891bff2bc29[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 14:47:42 2026 -0500
+
+    PostgreSQL Connected
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex 4193281..269b5e8 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -2,3 +2,10 @@[m [mspring.application.name=catful[m
+ spring.ai.google.genai.api-key=AQ.Ab8RN6J2i8O4W3_8573PgMwNloh4CreRS_aikjMWr_-qiOZQsA[m
+ spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+ [m
+[32m+[m[32mspring.datasource.url=jdbc:postgresql://localhost:5432/catful[m
+[32m+[m[32mspring.datasource.username=postgres[m
+[32m+[m[32mspring.datasource.password=${DB_PASSWORD}[m
+[32m+[m[32mspring.jpa.hibernate.ddl-auto=update[m
+[32m+[m[32mspring.jpa.show-sql=true[m
+[41m+[m
+[41m+[m
+
+[33mcommit 1ba984029313d1790e2bcfd59e83cf038f6c4eb5[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Wed Dec 30 14:35:11 2026 -0500
+
+    Revert "CRUD operations done along with CatMatcher"
+    
+    This reverts commit ab2522b8da90004bbd0a642c9087617e27ab2948.
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex 510da4d..4193281 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -1,3 +1,4 @@[m
+ spring.application.name=catful[m
+[31m-spring.ai.google.genai.api-key=${GEMENI_API_KEY}[m
+[31m-spring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+\ No newline at end of file[m
+[32m+[m[32mspring.ai.google.genai.api-key=AQ.Ab8RN6J2i8O4W3_8573PgMwNloh4CreRS_aikjMWr_-qiOZQsA[m
+[32m+[m[32mspring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+[41m+[m
+
+[33mcommit abbe7f9cb66ef003516b2e4f248fb8b17e3cfd25[m
+Author: Nasser Alsaiari <nasser1alsaiari@gmail.com>
+Date:   Mon Dec 28 17:03:46 2026 -0500
+
+    Lost and found cat matching API
+
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mnew file mode 100644[m
+[1mindex 0000000..510da4d[m
+[1m--- /dev/null[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -0,0 +1,3 @@[m
+[32m+[m[32mspring.application.name=catful[m
+[32m+[m[32mspring.ai.google.genai.api-key=${GEMENI_API_KEY}[m
+[32m+[m[32mspring.ai.google.genai.chat.model=gemini-3.5-flash-lite[m
+\ No newline at end of file[m

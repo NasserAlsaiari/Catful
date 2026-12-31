@@ -63,6 +63,11 @@ public class CatService {
         return cat;
     }
 
+    public Cat updateCat(int id) {
+        Cat cat = getCat(id);
+        
+    }
+
     
     public List<CatMatch> getMatches(int id) {
         Cat cat = getCat(id);
