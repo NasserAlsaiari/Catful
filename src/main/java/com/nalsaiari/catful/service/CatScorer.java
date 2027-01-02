@@ -11,52 +11,51 @@ import java.time.temporal.ChronoUnit;
 @Service
 public class CatScorer {
 
-    private final int categories = 7;
+
     
    /**
     * Scores how likely two reports are the same cat, from 0 to 100.
     * Missing details count as half. Returns 0 if the cat was found
     * more than 2 days before it was lost.
+    * 
+    * Priority: 25% color, lastlocation, 20% markings, 15% last seen, 5% collar, age, breed
     */
     public double score(Cat lost, Cat found) {
-        double sum = 0;
+        double totalScore = 0;
+        double weightScore = 0;
 
-        if (lost.getName() != null && found.getName() != null){
-            if (lost.getName().equalsIgnoreCase(found.getName())) {
-                sum++;
-
-            }
-        } else {
-            sum += 0.5;
-        }
-        
-        
-        if (lost.getAge() != null && found.getAge() != null){
-            double diff = Math.abs(lost.getAge() - found.getAge());
-            double ageScore = Math.max(0, 1 - diff/10);
-            sum += ageScore;
-        } else {
-            sum += 0.5;
-        }
-
+     
+        //Weight: 25%
+        //Wrong color returns score: 0 
         if (lost.getColor() != null && found.getColor() != null) {
             if(lost.getColor().equals(found.getColor())) {
-                sum++;
+                totalScore += 1 * 0.25;
+                weightScore += 0.25;
+            } else {
+                return 0;
             }
             
         } else {
-            sum += 0.5;
+            totalScore += 0.5 * 0.25;
+            weightScore += 0.25;
         }
         
-        if (lost.getBreed() != null && found.getBreed() != null) {
-            if (lost.getBreed().equals(found.getBreed())){
-                sum++;
-            }
+        //Weight: 25%
+        weightScore += 0.25;
+        if (lost.getLastLocation() != null && found.getLastLocation() != null) {
+            double diffMiles = Location.milesTo(lost.getLastLocation(), found.getLastLocation());
+
+            //Max difference is 15, exceeding treats score as 0
+            double locationScore = Math.max(0, 1 - diffMiles / 15);
+            totalScore += locationScore * 0.25;
+
         } else {
-            sum += 0.5;
+            totalScore += 0.5 * 0.25;
         }
-       
-        if (lost.getMarkings() != null && found.getMarkings() != null && lost.getMarkings().size() != 0 && !found.getMarkings().isEmpty()) {
+
+        
+        //Weight: 20%
+        if (lost.getMarkings() != null && found.getMarkings() != null && !lost.getMarkings().isEmpty() && !found.getMarkings().isEmpty()) {
             double markingShared = 0;
             for (CatMarking marking : lost.getMarkings()) {
                 if (found.getMarkings().contains(marking)) {
@@ -65,14 +64,19 @@ public class CatScorer {
             } 
 
             // 1 means full match
-            double markingScore = markingShared / (found.getMarkings().size() >= lost.getMarkings().size() ? found.getMarkings().size() : lost.getMarkings().size());
-            sum += markingScore;
+            double markingScore = markingShared / ((found.getMarkings().size() + lost.getMarkings().size()) / 2.0);
+            totalScore += markingScore * 0.2;
+            weightScore += 0.2;
 
             
         } else {
-            sum += 0.5;
+            totalScore += 0.5 * 0.2;
+            weightScore += 0.2;
         }
         
+        
+        //Weight: 15%
+        weightScore += 0.15;
         if (lost.getLastSeen() != null && found.getLastSeen() != null) {
             double diffDays = ChronoUnit.DAYS.between(lost.getLastSeen(), found.getLastSeen());
 
@@ -84,26 +88,73 @@ public class CatScorer {
 
             diffDays = Math.max(0, diffDays);
 
+            //Max difference is 50 days, exceeding it treats score as 0
             double dateScore = Math.max(0, 1 - diffDays/50);
-            sum += dateScore;
+            totalScore += dateScore * 0.15;
+
+        } else {
+            totalScore += 0.5 * 0.15;
+        }
+        
+
+        //Weight: 5%, 
+        if (lost.getAge() != null && found.getAge() != null){
+            double diff = Math.abs(lost.getAge() - found.getAge());
+            double ageScore = Math.max(0, 1 - diff/10);
+            totalScore += ageScore * 0.05;
+            weightScore += 0.05;
+        } else {
+            totalScore += 0.5 * 0.05;
+            weightScore += 0.05;
+        }
+
+
+        //Weight: 5%
+        weightScore += 0.05;
+        if (lost.getBreed() != null && found.getBreed() != null) {
             
-
+            if (lost.getBreed().equals(found.getBreed())){
+                totalScore += 1 * 0.05;
+            } else {
+                totalScore += 0.3 * 0.05;
+            }
         } else {
-            sum += 0.5;
-        }
-  
-
-        if (lost.getLastLocation() != null && found.getLastLocation() != null) {
-            double diffMiles = Location.milesTo(lost.getLastLocation(), found.getLastLocation());
-            double locationScore = Math.max(0, 1 - diffMiles / 15);
-            sum += locationScore;
-        } else {
-            sum += 0.5;
+            totalScore += 0.5 * 0.05;
         }
 
-        double score = sum / categories * 100;
+
+
+        //Weight: 5%
+        weightScore += 0.05;
+        if (lost.getCollar() != null && found.getCollar() != null) {
+            if (lost.getCollar().equals(found.getCollar())) {
+                totalScore += 1 * 0.05;
+
+            } else {
+                totalScore += 0.2 * 0.05;
+            }
+        } else {
+            totalScore += 0.5 * 0.05;
+        }
+        
+        
+
+        
+
+        
+        
+        double score = totalScore / weightScore * 100;
         double roundedScore = Math.round(score * 10) / 10.0;
 
+        //BONUS (NO IMPACT ON SCORE IF UNSATISFIED)
+        //Weight: 15%
+        if (lost.getName() != null && found.getName() != null){
+            if (lost.getName().equalsIgnoreCase(found.getName())) {
+                roundedScore = Math.min(100, roundedScore + 15);
+            }
+        }
+        
+        
         return roundedScore;
 
 
